@@ -451,6 +451,124 @@ body {
 }
 
 /* ══════════════════════════════════════════════════════════════
+   ═══  SIZE S landscape  (840×344)  ═══
+   Same width range as M, but too short for M's absolute layout:
+   stacked flex column, play button centred, volume to the right.
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 700px) and (max-width: 999px) and (max-height: 520px) {
+  #player {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 20px 0 6px;
+  }
+
+  #track-info {
+    position: static;
+    width: 100%;
+    padding: 0 40px;
+  }
+
+  #track-name {
+    font-size: 44px;
+    margin-bottom: 2px;
+    max-width: none;
+  }
+
+  #track-artist {
+    font-size: 22px;
+  }
+
+  /* 3-column grid keeps the play button centred with volume on the right */
+  #controls-container {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 0 36px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  #controls {
+    grid-column: 2;
+    gap: 10px;
+  }
+
+  .ctrl-btn {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ctrl-btn svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ctrl-btn-play {
+    width: 96px;
+    height: 96px;
+  }
+
+  .ctrl-btn-play svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  #repeat-indicator {
+    font-size: 14px;
+  }
+
+  #volume-container {
+    grid-column: 3;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .ctrl-btn-vol {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ctrl-btn-vol svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  #volume-bar {
+    height: 10px;
+  }
+
+  #volume-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  #progress-container {
+    position: static;
+    width: 100%;
+    padding: 0;
+  }
+
+  #progress-bar {
+    height: 10px;
+  }
+
+  #progress-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  #progress-time {
+    margin-top: 2px;
+    font-size: 16px;
+    padding: 0 30px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
    ═══  SIZE L  (1000px - 1999px) - NOT SUPPORTED  ═══
    ══════════════════════════════════════════════════════════════ */
 @media (min-width: 1000px) and (max-width: 1999px) {
